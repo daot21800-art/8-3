@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Mẹ Yêu Thương - 8/3 (Animated)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. THIẾT LẬP CƠ BẢN & PHONG CÁCH CHỦ ĐẠO */
+        * { box-sizing: border-box; }
+        body { 
+            background-color: #fdf2f4; 
+            margin: 0; 
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Container chứa toàn bộ slide để cuộn */
+        .presentation {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 50px;
+            padding: 40px 0;
+        }
+
+        .slide-container {
+            width: 1280px; height: 720px; background-color: #ffffff; border-radius: 20px; overflow: hidden; position: relative;
+            display: flex; flex-direction: column; padding: 60px; box-shadow: 0 15px 35px rgba(216, 27, 96, 0.1);
+            animation: fadeIn 1.5s ease-out; /* Hiệu ứng hiện hình nhẹ nhàng */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Trang trí nền */
+        .slide-container::before {
+            content: ''; position: absolute; top: -150px; right: -150px; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.2) 0%, transparent 70%); border-radius: 50%; z-index: 0;
+        }
+
+        /* HIỆU ỨNG TRÁI TIM BAY (ANIMATED HEARTS) */
+        .heart-particle {
+            position: absolute;
+            color: rgba(216, 27, 96, 0.4);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 2;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* 2. TYPOGRAPHY */
+        h1, h2, h3 { color: #880e4f; margin: 0; }
+        .slide-title { font-family: 'Dancing Script', cursive; font-size: 58px; color: #D81B60; margin-bottom: 35px; text-align: left; width: 100%; }
+        p, li { font-size: 24px; line-height: 1.5; color: #4a4a4a; font-weight: 400; }
+
+        /* 3. ĐỊNH NGHĨA LAYOUT */
+        .content-area { flex-grow: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; }
+
+        .title-layout { text-align: center; justify-content: center; height: 100%; display: flex; flex-direction: column; }
+        .title-layout h1 { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 110px; 
+            color: #D81B60; 
+            margin-bottom: 20px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .title-layout .subtitle { font-size: 32px; color: #ad1457; font-weight: 500; letter-spacing: 1px; }
+
+        .section-title-layout { text-align: center; justify-content: center; height: 100%; width: 100%; }
+        .section-title-layout h2 { font-family: 'Dancing Script', cursive; font-size: 85px; color: #D81B60; margin-bottom: 15px; }
+        .section-title-layout hr { border: 0; height: 2px; background: linear-gradient(to right, transparent, #D4AF37, transparent); width: 300px; margin: 25px auto; }
+
+        .two-column.tiled { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+        .two-column.tiled > div { 
+            background: #fffafb; padding: 45px; border-radius: 25px; border: 1px solid #fce4ec; 
+            text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s;
+        }
+        .two-column.tiled > div:hover { transform: translateY(-10px); }
+        .two-column.tiled h3 { font-family: 'Dancing Script', cursive; font-size: 42px; color: #ad1457; margin-bottom: 20px; }
+
+        .slide-container.bleed-image-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; align-items: start; }
+        .slide-container.bleed-image-layout > .content-container { padding: 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+        .slide-container.bleed-image-layout img.bleed-image-side { height: 720px; width: 100%; object-fit: cover; filter: brightness(0.9); transition: 0.5s; }
+        .slide-container.bleed-image-layout img.bleed-image-side:hover { filter: brightness(1.1); }
+
+        .highlight-numbers-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .number-box .number { font-size: 180px; font-weight: 700; color: #D81B60; line-height: 1; }
+        
+        .tiled-content { display: flex; gap: 30px; width: 100%; }
+        .tile { flex: 1; background: #fff; border-radius: 30px; padding: 40px; text-align: center; border: 1px solid #fce4ec; }
+        .tile .icon { 
+            font-size: 60px; color: #D81B60; margin-bottom: 25px; 
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .image-wrapper { height: 480px; border-radius: 30px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 8px solid #fff; }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .quote-layout { text-align: center; max-width: 950px; margin: 0 auto; }
+        .quote-layout blockquote { font-family: 'Dancing Script', cursive; font-size: 52px; color: #333; line-height: 1.3; margin-bottom: 30px; border: none; padding: 0; }
+        .quote-layout cite { font-size: 26px; color: #D81B60; font-weight: 700; font-style: normal; }
+
+        /* Full Background Title */
+        .full-bg-slide { background-size: cover; background-position: center; position: relative; }
+        .full-bg-slide::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.4); z-index: 0; }
+
+        /* Icon Heart Pump cho trang cuối */
+        .pump-heart {
+            color: #D81B60;
+            display: inline-block;
+            animation: beat 1s infinite;
+        }
+
+        @keyframes beat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation" id="presentation-root">
+        
+        <!-- SLIDE 1: Trang Đầu - Ảnh Động Pulse -->
+        <div class="slide-container full-bg-slide" style="background-image: url('https://images.unsplash.com/photo-1522673607200-164883eeca48?q=80&w=1280&h=720&auto=format&fit=crop');">
+            <div class="title-layout">
+                <h1>Gửi Mẹ Yêu Thương</h1>
+                <p class="subtitle">Món Quà Trân Trọng Dành Tặng Mẹ Nhân Ngày 8/3</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Lời Chúc Tiled Text -->
+        <div class="slide-container">
+            <h2 class="slide-title">Mẹ Là Cả Thế Giới Của Con</h2>
+            <div class="content-area">
+                <div class="two-column tiled">
+                    <div>
+                        <h3>Bến Đỗ Bình Yên</h3>
+                        <p>Dù ngoài kia có bao nhiêu bão giông, chỉ cần trở về bên mẹ, con luôn tìm thấy sự ấm áp nhất.</p>
+                    </div>
+                    <div>
+                        <h3>Người Truyền Cảm Hứng</h3>
+                        <p>Sự kiên cường của mẹ đã dạy con biết cách sống tử tế và luôn nỗ lực vì điều tốt đẹp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Những Lời Chúc (Icon Động) -->
+        <div class="slide-container">
+            <h2 class="slide-title">Ngàn Lời Chúc Tốt Đẹp</h2>
+            <div class="content-area">
+                <div class="tiled-content">
+                    <div class="tile">
+                        <div class="icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h3>Sức Khỏe</h3>
+                        <p>Chúc mẹ luôn khỏe mạnh, tâm hồn luôn thư thái mỗi ngày.</p>
+                    </div>
+                    <div class="tile">
+                        <div class="icon" style="animation-delay: 0.5s;"><i class="fa-solid fa-face-smile-beam"></i></div>
+                        <h3>Niềm Vui</h3>
+                        <p>Mong sao nụ cười luôn rạng rỡ trên môi mẹ. Mỗi ngày đều tràn ngập hạnh phúc.</p>
+                    </div>
+                    <div class="tile">
+                        <div class="icon" style="animation-delay: 1s;"><i class="fa-solid fa-sparkles"></i></div>
+                        <h3>Yêu Đời</h3>
+                        <p>Chúc mẹ mãi trẻ trung, xinh đẹp và tận hưởng những điều ngọt ngào nhất.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Quote Tình Cảm -->
+        <div class="slide-container">
+            <div class="content-area">
+                <div class="quote-layout">
+                    <blockquote>"Hạnh phúc nhất không phải là khi bạn có tất cả, mà là khi bạn vẫn còn Mẹ ở bên cạnh."</blockquote>
+                    <cite>— Con yêu Mẹ rất nhiều —</cite>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Trang Kết - Hiệu Ứng Tim Đập -->
+        <div class="slide-container" style="background-color: #fffafb;">
+            <div class="title-layout">
+                <h1 style="font-size: 140px;">Con Yêu Mẹ!</h1>
+                <div style="font-size: 60px; margin-bottom: 20px;">
+                    <i class="fa-solid fa-heart pump-heart"></i>
+                </div>
+                <p class="subtitle">Chúc mừng ngày 8/3 - Ngày của người mẹ tuyệt vời nhất thế gian!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // TỰ ĐỘNG TẠO CÁC TRÁI TIM BAY TRÊN MÀN HÌNH
+        function createHeart() {
+            const heart = document.createElement('i');
+            heart.classList.add('fa-solid', 'fa-heart', 'heart-particle');
+            
+            // Random vị trí và kích thước
+            const startX = Math.random() * 100;
+            const size = Math.random() * 20 + 10;
+            const duration = Math.random() * 3 + 4;
+            const delay = Math.random() * 5;
+
+            heart.style.left = startX + 'vw';
+            heart.style.fontSize = size + 'px';
+            heart.style.animationDuration = duration + 's';
+            heart.style.animationDelay = delay + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.2;
+
+            document.body.appendChild(heart);
+
+            // Xóa heart sau khi bay xong để tránh nặng trang
+            setTimeout(() => {
+                heart.remove();
+            }, (duration + delay) * 1000);
+        }
+
+        // Tạo heart mới mỗi 500ms
+        setInterval(createHeart, 600);
+
+        // Tạo sẵn một số heart khi load trang
+        for(let i=0; i<15; i++) {
+            createHeart();
+        }
+    </script>
+</body>
+</html>
